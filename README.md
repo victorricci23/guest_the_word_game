@@ -6,7 +6,7 @@
 
 <div align="center">
   <h3>
-    <a href="YOUR_DEMO_LINK">Demo</a>
+    <a href="https://victorricci23.github.io/guest_the_word_game/">Demo</a>
     <span> | </span>
     <a href="https://github.com/victorricci23/guest_the_word_game">Solution</a>
     <span> | </span>
