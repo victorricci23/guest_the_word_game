@@ -1,99 +1,155 @@
-# DevChallenges.io - Guess The Word Game
+# Guess The Word Game | devChallenges
 
-![Thumbnail for the Guess The Word Game coding challenge](./thumbnail.jpg)
+<div align="center">
+  Solution for the <a href="https://devchallenges.io/challenge/guess-the-word" target="_blank">Guess The Word Game</a> challenge from <a href="https://devchallenges.io" target="_blank">devChallenges.io</a>.
+</div>
 
-## Welcome! 👋
+<div align="center">
+  <h3>
+    <a href="YOUR_DEMO_LINK">Demo</a>
+    <span> | </span>
+    <a href="https://github.com/victorricci23/guest_the_word_game">Solution</a>
+    <span> | </span>
+    <a href="https://devchallenges.io/challenge/guess-the-word">Challenge</a>
+  </h3>
+</div>
 
-Welcome to this responsive web coding challenge.
+## Table of Contents
 
-[devChallenges.io](https://devchallenges.io/) challenges are designed to help you enhance your coding skills by building realistic projects.
+- [Overview](#overview)
+  - [What I learned](#what-i-learned)
+  - [Useful resources](#useful-resources)
+- [Built with](#built-with)
+- [Features](#features)
+- [Acknowledgements](#acknowledgements)
+- [Author](#author)
 
-**Suggested Skills to practice: HTML and CSS**
+## Overview
 
-## The challenge
+![screenshot](design/project-view.png)
 
-Your task is to create a web page that closely resembles the provided design.
+Guess The Word Game is a word-guessing game in which the player must discover a word from its scrambled version.
 
-You can use any tools or resources you like to complete this challenge. Each challenge is designed to practice different skills, so be sure to check the challenge description for more information.
+The game displays one scrambled word at a time and creates an input field for each letter. The player enters a letter and presses **Enter** to check it. When the letter is correct, the current input is disabled and the next one becomes available. Incorrect guesses are added to the mistakes list and increase the number of attempts used.
 
-If you need help or have any questions, feel free to [join our community](https://github.com/orgs/devchallenges-io/discussions) and ask for support.
+The game includes two controls: **Random**, which selects another word from the available word list, and **Reset**, which resets the attempts, mistakes, and guessed-word list.
 
-## Where to find everything
+This project was a good opportunity to practice JavaScript fundamentals by building the game interactions with Vanilla JavaScript, without relying on a framework.
 
-Your goal is to build the project using the provided design. You can find the designs in the challenge editor once you start the challenge or in the `/design` folder. Please note that the `/design` folder may not include all the designs you need, so be sure to check the editor for more details.
+### What I learned
 
-The designs are in JPG format, so you'll need to use your best judgment for styles such as `font-size`, `padding`, and `margin`. Additionally, spacing guides are available for each challenge, but access to them requires a [Pro membership](https://devchallenges.io/pro). With a Pro membership, you can also download the Figma design files.
+During this project, I practiced DOM manipulation, event handling, array methods, randomization, and responsive CSS.
 
-All the required assets can be found in the `/resources` folder. You may need to optimize the assets as necessary.
+- **Selecting elements from the DOM:** Using `querySelector()` and `querySelectorAll()` to access elements that need to be updated or receive events.
 
-For more information about the challenge, access the challenge editor on [devChallenges.io](https://devchallenges.io/challenges-dashboard).
+  ```javascript
+  const randomBtn = document.querySelector(".btn-random");
+  const tryingDots = document.querySelectorAll(".dot");
+  ```
 
-## Steps to Complete the Challenge on devChallenges.io
+- **Creating elements dynamically:** Using `document.createElement()` to generate one input for each letter in the selected word.
 
-- [ ] Start by visiting [devChallenges.io](https://devchallenges.io/), navigate to the challenge page, and begin the challenge.
-- [ ] Once you have started the challenge, you will have access to the editor where you can download the necessary resources, check colors, fonts, and more.
-- [ ] Download the starter/resources, and if you are a Pro user, you can also download the Figma file.
-- [ ] Initialize the project as a Git repository.
-- [ ] Review the design and analyze the different versions for desktop, tablet, and mobile.
-- [ ] Plan your approach to the project by identifying reusable CSS classes and structuring your HTML content.
-- [ ] Define the base styles for your project, including font-family, font-size, and other general content styles.
-- [ ] Begin adding styles from the top of the page and work your way down, ensuring that each section is visually appealing and matches the provided design.
-- [ ] Optimize and resize the required assets from the `/images` folder as necessary.
-- [ ] Test your project's responsiveness by previewing it on different devices and screen sizes.
-- [ ] Once you are satisfied with your implementation, deploy your project to a hosting platform such as GitHub Pages, Vercel, or Netlify.
-- [ ] Submit your solution on devchallenges.io and aim to pass the design comparison and performance tests.
-- [ ] Replace the default `README.md` file with a custom one that explains your project and reflects on your learning experience. You can use the provided `README-template.md` as a starting point.
-- [ ] Share your solution with the devChallenges.io community by tweeting [@devchallengesio](https://twitter.com/devchallengesio) and mentioning the repository and live URLs in your tweet. You can also share your solution on other social channels or write a blog post about your experience.
-- [ ] Seek feedback from the community by using the provided templates or asking specific questions about your implementation.
+  ```javascript
+  const input = document.createElement("input");
 
-Good luck and enjoy building your project! 🚀
+  input.type = "text";
+  input.maxLength = "1";
+  input.classList.add("box");
 
-## Deploying your project
+  letterBoxes.appendChild(input);
+  ```
 
-Our recommended hosting options include:
+- **Event delegation:** Listening for keyboard events on the parent element, which allows the handler to work with input fields created dynamically.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+  ```javascript
+  letterBoxes.addEventListener("keyup", (event) => {
+      const item = event.target;
 
-You can choose any of these solutions or explore other trusted providers. For more information, please refer to our guide on [free hosting platforms](https://devchallenges.io/learn/1-fundamentals/free-hosting-for-web-projects).
+      if (!item.matches("input") || item.disabled) return;
+  });
+  ```
 
-## Create your own `README.md`
+- **Working with arrays:** Using methods such as `split()`, `filter()`, `push()`, and `join()` to update the list of incorrect guesses.
 
-To use the Readme template, follow these steps:
+  ```javascript
+  let tempList = mistakeSpan.textContent.split(",");
 
-1. Open the `README-template.md` file in your text editor.
-2. Replace the placeholder content with your own project information.
-3. Customize the sections and headings to fit your project's needs.
-4. Add a detailed description of your project, including its purpose and features.
-5. Reflect on your learning experience and any challenges you encountered during development.
-6. Delete the original `README.md` file.
-7. Rename the `README-template.md` file to `README.md`.
-8. Save the changes and commit the updated `README.md` file to your repository.
+  tempList = tempList.filter(item => item !== "");
+  tempList.push(currentLetter);
 
-By following these instructions, you can create a customized `README.md` file that effectively communicates your project to others.
+  mistakeSpan.textContent = tempList.join(",");
+  ```
 
-## More guides
+- **Filtering items:** Using `filter()` to remove a correctly guessed word from the list of available words.
 
-Don't forget to check out the [devChallenges Curriculum](https://devchallenges.io/learn), which covers basic to advanced topics that are essential for your web development journey.
+  ```javascript
+  wordListCopy = wordListCopy.filter(key => key !== currentWord);
+  ```
 
-## Sharing your solution
+- **Randomization and array shuffling:** Using `Math.random()` to select a word and the Fisher-Yates algorithm to shuffle its letters.
 
-There are several platforms where you can share your solution:
+  ```javascript
+  const randomIndex = Math.floor(Math.random() * (i + 1));
 
-1.  Tweet [@devchallengesio](https://x.com/devchallengesio) and mention **@devchallengesio**, including the repository and live URLs in your tweet. We would love to see what you have built and help spread the word.
-2.  Share your solution on other social channels such as LinkedIn and tag [devchallenges](https://www.linkedin.com/company/devchallenges).
-3.  Write a blog post about your experience building the project. Documenting your workflow, technical choices, and explaining your code is an excellent way to reinforce your learning. Popular platforms for writing include [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+  [letters[i], letters[randomIndex]] =
+      [letters[randomIndex], letters[i]];
+  ```
 
-We provide templates to help you share your solution once you have submitted it on the platform. Feel free to edit them and include specific questions when seeking feedback.
+- **Conditional statements:** Applying `if`, `else if`, and `else` to check the player's letter, update attempts, and control the game flow.
 
-The more specific your questions are, the more likely it is that another community member will provide feedback.
+- **Input focus and state:** Using `focus()`, `disabled`, and `placeholder` to control which input the player can fill in.
 
-## Feedback
+  ```javascript
+  if (nextItem) {
+      nextItem.disabled = false;
+      nextItem.placeholder = "_";
+      nextItem.focus();
+  }
+  ```
 
-We value feedback and are always looking to improve our challenges and platform. If you have any suggestions or comments, please email us at hi\[at]devchallenges\[dot]io.
+- **CSS Flexbox:** Using Flexbox to align the game content, arrange the letter inputs, and position the controls.
 
-This challenge is completely free. Please share it with anyone who would find it useful for practice.
+- **Responsive CSS values:** Using `clamp()`, `flex-wrap`, `min-width`, and `max-width` to make elements adapt to different viewport sizes.
 
-**Enjoy building!** 🚀
->>>>>>> a34d499 (upload files)
+- **CSS gradients and pseudo-elements:** Creating a gradient background and gradient text, as well as using `body::before` to add decorative background text without interfering with pointer interaction.
+
+### Useful resources
+
+- [addEventListener()](https://www.freecodecamp.org/news/javascript-addeventlistener-example-code/) - Helped me understand how to handle user interactions and keyboard events.
+- [Array](https://www.freecodecamp.org/learn/javascript-v9/) - Reference for JavaScript array methods.
+- [Math.random()](https://www.freecodecamp.org/learn/javascript-v9/) - Reference for generating random numbers.
+
+## Built with
+
+- Semantic HTML5
+- CSS3
+- Vanilla JavaScript
+- CSS Flexbox
+- CSS gradients
+- Google Fonts - Outfit
+
+## Features
+
+- Displays a scrambled word when the page loads.
+- Randomly shuffles the letters of the selected word.
+- Creates an input field for each letter of the word.
+- Checks a letter when the player presses **Enter**.
+- Enables the next input after a correct letter.
+- Tracks incorrect guesses and displays the attempts used.
+- Shows visual indicators for used attempts.
+- Moves to another word after the current word is guessed correctly.
+- Includes a **Random** button to select another available word.
+- Includes a **Reset** button to restart the game.
+- Displays a success message when all words in the list have been guessed.
+
+This project was created as a submission to a [devChallenges](https://devchallenges.io/challenges-dashboard) challenge.
+
+## Acknowledgements
+
+- [devChallenges.io](https://devchallenges.io/) for providing the challenge.
+- [MDN Web Docs](https://developer.mozilla.org/) for the JavaScript and CSS documentation.
+
+## Author
+
+- Coded by **Victor C. Ricci**
+- GitHub [@victorricci23](https://github.com/victorricci23)

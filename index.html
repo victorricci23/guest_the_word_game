@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
+    <meta name="description" content="Guest the word game" />
     <link
       rel="icon"
       href="resources/favicon.ico"
@@ -11,51 +11,58 @@
       sizes="96x96"
     />
 
+    <link href="assets/style.css" rel="stylesheet">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Outfit:wght@100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&family=Sora:wght@100..800&display=swap" rel="stylesheet">
+
     <title>Guess The Word Game | devChallenges.io</title>
 
-    <!--You are welcome to delete these styles or modify them in your own stylesheet -->
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      body {
-        height: 100vh;
-      }
-
-      .author-info {
-        font-size: 14px;
-        text-align: center;
-        margin-top: 16px;
-        color: rgb(55, 65, 81);
-      }
-
-      .author-info a {
-        text-decoration: none;
-      }
-    </style>
   </head>
   <body>
-    <!-- 
+    <main>
+      <div class="container">
+        <h1>Word Scrambled</h1>
 
-  Word Scramblle
+        <span class="word-container"></span>
 
-  Tries (4/5):
+        <div class="word-info">
+          <div id="tries">
+            <span>Tries (0/5):</span>
+            <div class="dots">
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+            
+          </div>
 
-  Mistakes:  a, e, w, t 
-  
-  Random
-  
-  Reset
-  -->
+          <div id="mistakes">
+            <span>Mistakes:</span>
+            <p></p>
+          </div>
 
-    <div class="author-info">
-      Coded by <a href="#">Your Name Here</a> | Challenge by
+        </div>
+
+        <div class="letter-boxes"></div>
+
+        <div class="btn-controler">
+          <button class="btn-random">Random</button>
+          <button class="btn-reset">Reset</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="author-info">
+      Coded by <a href="#">Victor C. Ricci</a> | Challenge by
       <a href="https://www.devchallenges.io?ref=challenge" target="_blank"
         >devChallenges.io</a
       >.
-    </div>
+    </footer>
+
+    <script  src="assets/script.js" defer></script>
   </body>
 </html>
